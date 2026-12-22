@@ -3,6 +3,8 @@
 Zero-dependency Python **Model Context Protocol (MCP)** server adding **9 deterministic security, compliance, and RAG guardrails** to **Claude Desktop**, **Cursor**, **Windsurf**, and **Antigravity** via RapidAPI (free tiers included on every tool).
 
 - **Developer Portal**: https://kai-docs.kai-apis.workers.dev
+- **Official MCP Registry**: `io.github.Mateidslx/mcp-ai-guardrails-server` ([API record](https://registry.modelcontextprotocol.io/v0/servers?search=mcp-ai-guardrails-server))
+- **Benchmarks & Guide**: [Zero-Chromium OG API (111 ms) + 9 Deterministic MCP Guardrails](https://dev.to/mateidslx/how-i-built-a-zero-chromium-dynamic-og-image-api-111-ms-9-deterministic-mcp-guardrails-for-ai-3o05)
 
 ## Included MCP Tools
 
