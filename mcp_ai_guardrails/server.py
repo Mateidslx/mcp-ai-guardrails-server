@@ -1,0 +1,180 @@
+#!/usr/bin/env python3
+"""Stdio JSON-RPC 2.0 MCP Server exposing deterministic AI guardrails & compliance tools via RapidAPI."""
+from __future__ import annotations
+
+import json
+import os
+import sys
+import urllib.error
+import urllib.request
+from typing import Any
+
+TOOLS: dict[str, dict[str, Any]] = {
+    "scan_prompt_injection": {
+        "host": "llm-prompt-injection-firewall-token-cost-optimizer.p.rapidapi.com",
+        "path": "/v2/tokens/prompt-injection-scan",
+        "description": "Scan untrusted user prompts or RAG chunks for jailbreaks, system prompt extraction, or instruction override.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "prompt": {"type": "string", "description": "Prompt text to scan"},
+                "strip_malicious_patterns": {"type": "boolean", "default": True},
+            },
+            "required": ["prompt"],
+        },
+    },
+    "audit_sql_safety": {
+        "host": "sql-security-guard-dialect-transpiler.p.rapidapi.com",
+        "path": "/v2/sql/safety-audit",
+        "description": "Audit Text-to-SQL queries for destructive DDL/DML and SQL injection before database execution.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "sql": {"type": "string", "description": "SQL query to audit"},
+                "enforce_readonly": {"type": "boolean", "default": True},
+            },
+            "required": ["sql"],
+        },
+    },
+    "redact_pii_gdpr": {
+        "host": "ai-prompt-pii-redaction-gdpr-sanitizer.p.rapidapi.com",
+        "path": "/v2/privacy/redact",
+        "description": "Detect and mask emails, phones, IBANs, credit cards, SSNs, and API keys before sending text to an LLM.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "text": {"type": "string", "description": "Text or prompt to redact"},
+                "mode": {"type": "string", "enum": ["reversible", "mask"], "default": "reversible"},
+            },
+            "required": ["text"],
+        },
+    },
+    "repair_llm_json": {
+        "host": "llm-json-repair-schema-patch-studio.p.rapidapi.com",
+        "path": "/v2/json/repair-validate",
+        "description": "Deterministically repair malformed JSON emitted by LLMs (fences, trailing commas, single quotes) and validate against JSON Schema.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "raw_text": {"type": "string", "description": "Malformed JSON or fenced snippet"},
+                "strict_types": {"type": "boolean", "default": False},
+            },
+            "required": ["raw_text"],
+        },
+    },
+    "verify_webhook_hmac": {
+        "host": "webhook-signature-hmac-verifier-api.p.rapidapi.com",
+        "path": "/v1/webhook/verify-hmac",
+        "description": "Constant-time HMAC-SHA256/512 webhook signature verification with replay timestamp window.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "secret": {"type": "string"},
+                "payload": {"type": "string"},
+                "signature": {"type": "string"},
+            },
+            "required": ["secret", "payload", "signature"],
+        },
+    },
+    "validate_eu_einvoice": {
+        "host": "eu-e-invoice-factur-x-ubl-validator-api.p.rapidapi.com",
+        "path": "/v2/einvoice/validate-ubl",
+        "description": "Validate European B2B e-invoices (UBL 2.1, Factur-X, Peppol BIS 3.0, EN 16931) with XXE protection.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"xml": {"type": "string", "description": "E-invoice XML content"}},
+            "required": ["xml"],
+        },
+    },
+    "extract_web_markdown": {
+        "host": "ai-web-scraper-markdown-rag.p.rapidapi.com",
+        "path": "/v2/rag/web-to-markdown",
+        "description": "Extract clean LLM-ready Markdown from a public webpage URL with SSRF protection.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "url": {"type": "string", "description": "Public HTTPS webpage URL"},
+                "include_links": {"type": "boolean", "default": True},
+            },
+            "required": ["url"],
+        },
+    },
+}
+
+
+def call_rapidapi(host: str, path: str, arguments: dict[str, Any]) -> dict[str, Any]:
+    api_key = os.environ.get("RAPIDAPI_KEY", "").strip()
+    if not api_key:
+        return {
+            "error": "RAPIDAPI_KEY environment variable is required.",
+            "docs": f"https://rapidapi.com/MateiDeSaintLeger/api/{host.split('.')[0]}",
+        }
+    req = urllib.request.Request(
+        f"https://{host}{path}",
+        data=json.dumps(arguments).encode("utf-8"),
+        method="POST",
+        headers={
+            "Content-Type": "application/json",
+            "X-RapidAPI-Key": api_key,
+            "X-RapidAPI-Host": host,
+            "User-Agent": "mcp-ai-guardrails-server/0.1.0",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        return {"error": f"HTTP {exc.code}", "detail": exc.read().decode("utf-8", errors="replace")}
+
+
+def handle_request(msg: dict[str, Any]) -> dict[str, Any] | None:
+    method = msg.get("method")
+    req_id = msg.get("id")
+    if method == "initialize":
+        return {
+            "jsonrpc": "2.0",
+            "id": req_id,
+            "result": {
+                "protocolVersion": "2024-11-05",
+                "capabilities": {"tools": {}},
+                "serverInfo": {"name": "mcp-ai-guardrails-server", "version": "0.1.0"},
+            },
+        }
+    if method == "tools/list":
+        tool_list = [
+            {"name": name, "description": spec["description"], "inputSchema": spec["inputSchema"]}
+            for name, spec in TOOLS.items()
+        ]
+        return {"jsonrpc": "2.0", "id": req_id, "result": {"tools": tool_list}}
+    if method == "tools/call":
+        params = msg.get("params") or {}
+        name = params.get("name")
+        spec = TOOLS.get(name)
+        if not spec:
+            return {"jsonrpc": "2.0", "id": req_id, "error": {"code": -32602, "message": f"Unknown tool: {name}"}}
+        res = call_rapidapi(spec["host"], spec["path"], params.get("arguments") or {})
+        is_err = isinstance(res, dict) and "error" in res
+        return {
+            "jsonrpc": "2.0",
+            "id": req_id,
+            "result": {"content": [{"type": "text", "text": json.dumps(res, indent=2)}], "isError": is_err},
+        }
+    if req_id is not None:
+        return {"jsonrpc": "2.0", "id": req_id, "result": {}}
+    return None
+
+
+def main() -> None:
+    for line in sys.stdin:
+        line = line.strip()
+        if not line:
+            continue
+        msg = json.loads(line)
+        resp = handle_request(msg)
+        if resp is not None:
+            sys.stdout.write(json.dumps(resp) + "\n")
+            sys.stdout.flush()
+
+
+if __name__ == "__main__":
+    main()

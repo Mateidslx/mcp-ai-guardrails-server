@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-ai-guardrails-server"
+version = "0.1.0"
+description = "Zero-dependency MCP server exposing deterministic AI guardrails (Prompt Injection, SQL Safety, PII Redact, JSON Repair, Webhook HMAC, EU E-Invoice, RAG Markdown) via RapidAPI."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["mcp", "model-context-protocol", "ai-agents", "llm-security", "prompt-injection", "sql-injection", "gdpr", "rapidapi"]
+
+[project.scripts]
+mcp-ai-guardrails = "mcp_ai_guardrails.server:main"
+
+[project.urls]
+Homepage = "https://kai-docs.kai-apis.workers.dev"
+Repository = "https://github.com/Mateidslx/mcp-ai-guardrails-server"

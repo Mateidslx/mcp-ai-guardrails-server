@@ -1,0 +1,42 @@
+# MCP AI Guardrails Server
+
+Zero-dependency Python **Model Context Protocol (MCP)** server adding **7 deterministic security, compliance, and RAG guardrails** to **Claude Desktop**, **Cursor**, **Windsurf**, and **Antigravity** via RapidAPI (free tiers included on every tool).
+
+- **Developer Portal**: https://kai-docs.kai-apis.workers.dev
+
+## Included MCP Tools
+
+| MCP Tool | Purpose | RapidAPI Basic Free Tier |
+| :--- | :--- | :--- |
+| `scan_prompt_injection` | Detect & strip jailbreaks and prompt injections | [LLM Prompt Injection Firewall](https://rapidapi.com/MateiDeSaintLeger/api/llm-prompt-injection-firewall-token-cost-optimizer) |
+| `audit_sql_safety` | Static AST guardrail blocking destructive Text-to-SQL | [SQL Security Guard](https://rapidapi.com/MateiDeSaintLeger/api/sql-security-guard-dialect-transpiler) |
+| `redact_pii_gdpr` | Mask emails, phones, IBANs, cards & secrets before LLM calls | [AI Prompt PII Redaction](https://rapidapi.com/MateiDeSaintLeger/api/ai-prompt-pii-redaction-gdpr-sanitizer) |
+| `repair_llm_json` | Repair broken LLM JSON & validate JSON Schema | [LLM JSON Repair Studio](https://rapidapi.com/MateiDeSaintLeger/api/llm-json-repair-schema-patch-studio) |
+| `verify_webhook_hmac` | Constant-time HMAC-SHA256/512 webhook verification | [Webhook HMAC Verifier](https://rapidapi.com/MateiDeSaintLeger/api/webhook-signature-hmac-verifier-api) |
+| `validate_eu_einvoice` | Validate EU UBL 2.1 / Factur-X / EN 16931 invoices | [EU E-Invoice Validator](https://rapidapi.com/MateiDeSaintLeger/api/eu-e-invoice-factur-x-ubl-validator-api) |
+| `extract_web_markdown` | Convert public web pages to clean RAG Markdown | [AI Web Scraper & Markdown RAG](https://rapidapi.com/MateiDeSaintLeger/api/ai-web-scraper-markdown-rag) |
+
+## Install & Run (60 Seconds)
+
+```bash
+pip install git+https://github.com/Mateidslx/mcp-ai-guardrails-server.git
+```
+
+Add to **Claude Desktop** (`claude_desktop_config.json`) or **Cursor** (`~/.cursor/mcp.json`):
+
+```json
+{
+  "mcpServers": {
+    "ai-guardrails": {
+      "command": "mcp-ai-guardrails",
+      "env": {
+        "RAPIDAPI_KEY": "YOUR_RAPIDAPI_KEY"
+      }
+    }
+  }
+}
+```
+
+## License
+
+MIT
