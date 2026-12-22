@@ -39,6 +39,15 @@ Add to **Claude Desktop** (`claude_desktop_config.json`) or **Cursor** (`~/.curs
 }
 ```
 
+## Glama MCP Server Listing
+
+[![Mateidslx/mcp-ai-guardrails-server MCP server](https://glama.ai/mcp/servers/Mateidslx/mcp-ai-guardrails-server/badges/score.svg)](https://glama.ai/mcp/servers/Mateidslx/mcp-ai-guardrails-server)
+
+Try this server on [Glama](https://glama.ai/mcp/servers/Mateidslx/mcp-ai-guardrails-server) before installing it locally:
+
+- browse the server's tools and check its quality score
+- test the server online using [MCP Inspector](https://glama.ai/mcp/inspector)
+
 ## License
 
 MIT
