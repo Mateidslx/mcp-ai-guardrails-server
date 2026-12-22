@@ -144,7 +144,11 @@ def call_rapidapi(host: str, path: str, arguments: dict[str, Any]) -> dict[str, 
         with urllib.request.urlopen(req, timeout=20) as resp:
             return json.loads(resp.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
-        return {"error": f"HTTP {exc.code}", "detail": exc.read().decode("utf-8", errors="replace")}
+        return {"error": f"HTTP {exc.code}", "detail": exc.read().decode("utf-8", errors="replace")[:500]}
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        return {"error": "Upstream network error", "detail": str(exc)[:200]}
+    except json.JSONDecodeError:
+        return {"error": "Invalid JSON response from upstream API"}
 
 
 def handle_request(msg: dict[str, Any]) -> dict[str, Any] | None:
@@ -179,8 +183,10 @@ def handle_request(msg: dict[str, Any]) -> dict[str, Any] | None:
             "id": req_id,
             "result": {"content": [{"type": "text", "text": json.dumps(res, indent=2)}], "isError": is_err},
         }
+    if method and method.startswith("notifications/"):
+        return None
     if req_id is not None:
-        return {"jsonrpc": "2.0", "id": req_id, "result": {}}
+        return {"jsonrpc": "2.0", "id": req_id, "error": {"code": -32601, "message": f"Method not found: {method}"}}
     return None
 
 
@@ -189,7 +195,16 @@ def main() -> None:
         line = line.strip()
         if not line:
             continue
-        msg = json.loads(line)
+        try:
+            msg = json.loads(line)
+        except json.JSONDecodeError:
+            sys.stdout.write(json.dumps({"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": "Parse error"}}) + "\n")
+            sys.stdout.flush()
+            continue
+        if not isinstance(msg, dict):
+            sys.stdout.write(json.dumps({"jsonrpc": "2.0", "id": None, "error": {"code": -32600, "message": "Invalid Request"}}) + "\n")
+            sys.stdout.flush()
+            continue
         resp = handle_request(msg)
         if resp is not None:
             sys.stdout.write(json.dumps(resp) + "\n")
