@@ -2,10 +2,11 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.Mateidslx/mcp-ai-guardrails-server",
   "title": "MCP AI Guardrails, SSL/DNS & SEO Server",
-  "description": "Zero-dependency Python MCP server exposing 9 deterministic RapidAPI tools: Prompt Injection Firewall, SQL Safety Guard, GDPR PII Redaction, LLM JSON Repair, Webhook HMAC, EU E-Invoice Validator, RAG Web-to-Markdown, SSL/DNS Health Audit, and Link Preview SEO Audit.",
+  "description": "9 deterministic AI security, compliance & SEO MCP tools via RapidAPI (SQL, PII, HMAC, JSON, RAG).",
   "version": "0.2.0",
   "repository": {
     "url": "https://github.com/Mateidslx/mcp-ai-guardrails-server",
     "source": "github"
-  }
+  },
+  "websiteUrl": "https://github.com/Mateidslx/mcp-ai-guardrails-server"
 }
