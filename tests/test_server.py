@@ -12,7 +12,7 @@ class TestMCPGuardrailsServer(unittest.TestCase):
     def test_tools_list_and_hosts(self):
         resp = handle_request({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
         names = [t["name"] for t in resp["result"]["tools"]]
-        self.assertEqual(len(names), 7)
+        self.assertEqual(len(names), 9)
         self.assertIn("scan_prompt_injection", names)
         self.assertIn("audit_sql_safety", names)
         self.assertIn("redact_pii_gdpr", names)

@@ -1,6 +1,6 @@
 # MCP AI Guardrails Server
 
-Zero-dependency Python **Model Context Protocol (MCP)** server adding **7 deterministic security, compliance, and RAG guardrails** to **Claude Desktop**, **Cursor**, **Windsurf**, and **Antigravity** via RapidAPI (free tiers included on every tool).
+Zero-dependency Python **Model Context Protocol (MCP)** server adding **9 deterministic security, compliance, and RAG guardrails** to **Claude Desktop**, **Cursor**, **Windsurf**, and **Antigravity** via RapidAPI (free tiers included on every tool).
 
 - **Developer Portal**: https://kai-docs.kai-apis.workers.dev
 
@@ -15,6 +15,8 @@ Zero-dependency Python **Model Context Protocol (MCP)** server adding **7 determ
 | `verify_webhook_hmac` | Constant-time HMAC-SHA256/512 webhook verification | [Webhook HMAC Verifier](https://rapidapi.com/MateiDeSaintLeger/api/webhook-signature-hmac-verifier-api) |
 | `validate_eu_einvoice` | Validate EU UBL 2.1 / Factur-X / EN 16931 invoices | [EU E-Invoice Validator](https://rapidapi.com/MateiDeSaintLeger/api/eu-e-invoice-factur-x-ubl-validator-api) |
 | `extract_web_markdown` | Convert public web pages to clean RAG Markdown | [AI Web Scraper & Markdown RAG](https://rapidapi.com/MateiDeSaintLeger/api/ai-web-scraper-markdown-rag) |
+| `audit_ssl_dns_domain` | Live SSL expiry, DNS & SPF/DMARC domain health audit | [SSL & Domain Health API](https://rapidapi.com/MateiDeSaintLeger/api/ssl-certificate-dns-domain-health-monitor-api) |
+| `extract_link_preview_seo` | OpenGraph, JSON-LD link preview & 0-100 SEO audit | [Link Preview & SEO API](https://rapidapi.com/MateiDeSaintLeger/api/link-preview-opengraph-seo-meta-extractor-api) |
 
 ## Install & Run (60 Seconds)
 

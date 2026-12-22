@@ -99,6 +99,26 @@ TOOLS: dict[str, dict[str, Any]] = {
             "required": ["url"],
         },
     },
+    "audit_ssl_dns_domain": {
+        "host": "ssl-certificate-dns-domain-health-monitor-api.p.rapidapi.com",
+        "path": "/v2/net/domain-health",
+        "description": "Audit live TLS/SSL expiry, Cloudflare DoH DNS records, SPF/DMARC email posture, and HTTPS security headers for a public domain.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"domain": {"type": "string", "description": "Public domain name (e.g. example.com)"}},
+            "required": ["domain"],
+        },
+    },
+    "extract_link_preview_seo": {
+        "host": "link-preview-opengraph-seo-meta-extractor-api.p.rapidapi.com",
+        "path": "/v2/meta/seo-audit",
+        "description": "Extract OpenGraph tags, Twitter Cards, favicon, JSON-LD metadata, and calculate a 0-100 on-page SEO readiness score for a public URL.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"url": {"type": "string", "description": "Public http/https URL to inspect"}},
+            "required": ["url"],
+        },
+    },
 }
 
 
@@ -117,7 +137,7 @@ def call_rapidapi(host: str, path: str, arguments: dict[str, Any]) -> dict[str, 
             "Content-Type": "application/json",
             "X-RapidAPI-Key": api_key,
             "X-RapidAPI-Host": host,
-            "User-Agent": "mcp-ai-guardrails-server/0.1.0",
+            "User-Agent": "mcp-ai-guardrails-server/0.2.0",
         },
     )
     try:
@@ -137,7 +157,7 @@ def handle_request(msg: dict[str, Any]) -> dict[str, Any] | None:
             "result": {
                 "protocolVersion": "2024-11-05",
                 "capabilities": {"tools": {}},
-                "serverInfo": {"name": "mcp-ai-guardrails-server", "version": "0.1.0"},
+                "serverInfo": {"name": "mcp-ai-guardrails-server", "version": "0.2.0"},
             },
         }
     if method == "tools/list":
