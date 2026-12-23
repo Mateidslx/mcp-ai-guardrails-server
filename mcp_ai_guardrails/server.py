@@ -6,6 +6,7 @@ import json
 import os
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from typing import Any
 
@@ -119,37 +120,61 @@ TOOLS: dict[str, dict[str, Any]] = {
             "required": ["url"],
         },
     },
+    "check_disposable_email": {
+        "host": "disposable-email-mx-deliverability-validator-api.p.rapidapi.com",
+        "path": "/v1/email/check",
+        "method": "GET",
+        "description": "Check an email address against 12,729+ disposable domains, live DoH MX/SPF/DMARC records, typo suggestions, and Gmail dot/+tag canonicalization.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"email": {"type": "string", "description": "Email address to validate"}},
+            "required": ["email"],
+        },
+    },
 }
 
 
-def call_rapidapi(host: str, path: str, arguments: dict[str, Any]) -> dict[str, Any]:
+def call_rapidapi(host: str, path: str, arguments: dict[str, Any], method: str = "POST") -> dict[str, Any]:
     api_key = os.environ.get("RAPIDAPI_KEY", "").strip()
+    slug = host.split(".")[0]
     if not api_key:
         return {
             "error": "RAPIDAPI_KEY environment variable is required.",
-            "docs": f"https://rapidapi.com/MateiDeSaintLeger/api/{host.split('.')[0]}",
+            "docs": f"https://rapidapi.com/MateiDeSaintLeger/api/{slug}",
+            "subscribe_free_basic": f"https://rapidapi.com/MateiDeSaintLeger/api/{slug}/pricing",
+            "zero_key_sandbox": "https://kai-docs.kai-apis.workers.dev/",
         }
-    req = urllib.request.Request(
-        f"https://{host}{path}",
-        data=json.dumps(arguments).encode("utf-8"),
-        method="POST",
-        headers={
-            "Content-Type": "application/json",
-            "X-RapidAPI-Key": api_key,
-            "X-RapidAPI-Host": host,
-            "User-Agent": "mcp-ai-guardrails-server/0.3.1",
-        },
-    )
+    method_upper = method.upper()
+    headers = {
+        "X-RapidAPI-Key": api_key,
+        "X-RapidAPI-Host": host,
+        "User-Agent": "mcp-ai-guardrails-server/0.4.0",
+    }
+    if method_upper == "GET":
+        qs = urllib.parse.urlencode(arguments)
+        url = f"https://{host}{path}?{qs}" if qs else f"https://{host}{path}"
+        data = None
+    else:
+        url = f"https://{host}{path}"
+        data = json.dumps(arguments).encode("utf-8")
+        headers["Content-Type"] = "application/json"
+    req = urllib.request.Request(url, data=data, method=method_upper, headers=headers)
     try:
         with urllib.request.urlopen(req, timeout=20) as resp:
             return json.loads(resp.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
-        return {"error": f"HTTP {exc.code}", "detail": exc.read().decode("utf-8", errors="replace")[:500]}
+        err_payload = {
+            "error": f"HTTP {exc.code}",
+            "detail": exc.read().decode("utf-8", errors="replace")[:500],
+        }
+        if exc.code in (401, 403):
+            err_payload["subscribe_free_basic"] = f"https://rapidapi.com/MateiDeSaintLeger/api/{slug}/pricing"
+            err_payload["zero_key_sandbox"] = "https://kai-docs.kai-apis.workers.dev/"
+        return err_payload
     except (urllib.error.URLError, TimeoutError, OSError) as exc:
         return {"error": "Upstream network error", "detail": str(exc)[:200]}
     except json.JSONDecodeError:
         return {"error": "Invalid JSON response from upstream API"}
-
 
 def handle_request(msg: dict[str, Any]) -> dict[str, Any] | None:
     method = msg.get("method")
@@ -161,7 +186,7 @@ def handle_request(msg: dict[str, Any]) -> dict[str, Any] | None:
             "result": {
                 "protocolVersion": "2024-11-05",
                 "capabilities": {"tools": {}},
-                "serverInfo": {"name": "mcp-ai-guardrails-server", "version": "0.3.1"},
+                "serverInfo": {"name": "mcp-ai-guardrails-server", "version": "0.4.0"},
             },
         }
     if method == "tools/list":
@@ -176,7 +201,7 @@ def handle_request(msg: dict[str, Any]) -> dict[str, Any] | None:
         spec = TOOLS.get(name)
         if not spec:
             return {"jsonrpc": "2.0", "id": req_id, "error": {"code": -32602, "message": f"Unknown tool: {name}"}}
-        res = call_rapidapi(spec["host"], spec["path"], params.get("arguments") or {})
+        res = call_rapidapi(spec["host"], spec["path"], params.get("arguments") or {}, method=spec.get("method", "POST"))
         is_err = isinstance(res, dict) and "error" in res
         return {
             "jsonrpc": "2.0",
