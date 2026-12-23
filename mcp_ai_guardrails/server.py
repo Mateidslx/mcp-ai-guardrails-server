@@ -137,7 +137,7 @@ def call_rapidapi(host: str, path: str, arguments: dict[str, Any]) -> dict[str, 
             "Content-Type": "application/json",
             "X-RapidAPI-Key": api_key,
             "X-RapidAPI-Host": host,
-            "User-Agent": "mcp-ai-guardrails-server/0.2.0",
+            "User-Agent": "mcp-ai-guardrails-server/0.3.0",
         },
     )
     try:
@@ -161,7 +161,7 @@ def handle_request(msg: dict[str, Any]) -> dict[str, Any] | None:
             "result": {
                 "protocolVersion": "2024-11-05",
                 "capabilities": {"tools": {}},
-                "serverInfo": {"name": "mcp-ai-guardrails-server", "version": "0.2.0"},
+                "serverInfo": {"name": "mcp-ai-guardrails-server", "version": "0.3.0"},
             },
         }
     if method == "tools/list":

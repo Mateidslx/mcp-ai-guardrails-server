@@ -3,10 +3,28 @@
   "name": "io.github.Mateidslx/mcp-ai-guardrails-server",
   "title": "MCP AI Guardrails, SSL/DNS & SEO Server",
   "description": "9 deterministic AI security, compliance & SEO MCP tools via RapidAPI (SQL, PII, HMAC, JSON, RAG).",
-  "version": "0.2.0",
+  "version": "0.3.0",
+  "websiteUrl": "https://github.com/Mateidslx/mcp-ai-guardrails-server",
   "repository": {
     "url": "https://github.com/Mateidslx/mcp-ai-guardrails-server",
     "source": "github"
   },
-  "websiteUrl": "https://github.com/Mateidslx/mcp-ai-guardrails-server"
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "mcp-ai-guardrails",
+      "version": "0.3.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "RAPIDAPI_KEY",
+          "description": "Free RapidAPI key for the 9 deterministic guardrail endpoints",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
 }
