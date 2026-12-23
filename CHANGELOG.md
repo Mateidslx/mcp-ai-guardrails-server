@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0
+
+- Added 10th MCP tool `check_disposable_email` (`GET /v1/email/check` — 12,729+ disposable domains, live DoH MX/SPF/DMARC, typo suggestions, and Gmail dot/`+tag` canonicalization).
+- Extended `call_rapidapi` to support `GET` requests with URL-encoded query parameters.
+- Added actionable `subscribe_free_basic` and `zero_key_sandbox` links on `HTTP 401/403` and missing-key responses.
+
 ## 0.3.1
 
 - Added `mcp-name: io.github.Mateidslx/mcp-ai-guardrails-server` ownership verification marker to `README.md` for Official MCP Registry PyPI validation.
