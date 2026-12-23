@@ -55,4 +55,6 @@ Try this server on [Glama](https://glama.ai/mcp/servers/Mateidslx/mcp-ai-guardra
 
 MIT
 
-**Live Zero-Key Edge Sandbox & 18-API Catalog:** https://kai-docs.kai-apis.workers.dev/
+**Live Zero-Key Edge Sandbox & 20-API Catalog:** https://kai-docs.kai-apis.workers.dev/
+
+mcp-name: io.github.Mateidslx/mcp-ai-guardrails-server
