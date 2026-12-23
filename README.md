@@ -1,5 +1,7 @@
 # MCP AI Guardrails Server
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-mateidslx-mcp-ai-guardrails-server-5d64baa4/badge.svg)](https://www.tensorblock.co/mcp/servers/github-mateidslx-mcp-ai-guardrails-server-5d64baa4)
+
 Zero-dependency Python **Model Context Protocol (MCP)** server adding **9 deterministic security, compliance, and RAG guardrails** to **Claude Desktop**, **Cursor**, **Windsurf**, and **Antigravity** via RapidAPI (free tiers included on every tool).
 
 - **Developer Portal**: https://kai-docs.kai-apis.workers.dev
