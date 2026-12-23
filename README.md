@@ -3,9 +3,9 @@
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-mateidslx-mcp-ai-guardrails-server-5d64baa4/badge.svg)](https://www.tensorblock.co/mcp/servers/github-mateidslx-mcp-ai-guardrails-server-5d64baa4)
 [![PyPI version](https://img.shields.io/pypi/v/mcp-ai-guardrails?color=blue)](https://pypi.org/project/mcp-ai-guardrails/) [![CI](https://github.com/Mateidslx/mcp-ai-guardrails-server/actions/workflows/ci.yml/badge.svg)](https://github.com/Mateidslx/mcp-ai-guardrails-server/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-Zero-dependency Python **Model Context Protocol (MCP)** server adding **9 deterministic security, compliance, and RAG guardrails** to **Claude Desktop**, **Cursor**, **Windsurf**, and **Antigravity** via RapidAPI (free tiers included on every tool).
+Zero-dependency Python **Model Context Protocol (MCP)** server adding **10 deterministic security, email, compliance, and RAG guardrails** to **Claude Desktop**, **Cursor**, **Windsurf**, and **Antigravity** via RapidAPI (free tiers included on every tool).
 
-- **PyPI Package**: [`mcp-ai-guardrails` v0.3.1](https://pypi.org/project/mcp-ai-guardrails/)
+- **PyPI Package**: [`mcp-ai-guardrails` v0.4.0](https://pypi.org/project/mcp-ai-guardrails/)
 - **Developer Portal**: https://kai-docs.kai-apis.workers.dev
 - **TensorBlock MCP Index**: [https://www.tensorblock.co/mcp/servers/github-mateidslx-mcp-ai-guardrails-server-5d64baa4](https://www.tensorblock.co/mcp/servers/github-mateidslx-mcp-ai-guardrails-server-5d64baa4)
 - **Official MCP Registry**: `io.github.Mateidslx/mcp-ai-guardrails-server` ([API record](https://registry.modelcontextprotocol.io/v0/servers?search=mcp-ai-guardrails-server))
@@ -24,10 +24,11 @@ Zero-dependency Python **Model Context Protocol (MCP)** server adding **9 determ
 | `extract_web_markdown` | Convert public web pages to clean RAG Markdown | [AI Web Scraper & Markdown RAG](https://rapidapi.com/MateiDeSaintLeger/api/ai-web-scraper-markdown-rag) |
 | `audit_ssl_dns_domain` | Live SSL expiry, DNS & SPF/DMARC domain health audit | [SSL & Domain Health API](https://rapidapi.com/MateiDeSaintLeger/api/ssl-certificate-dns-domain-health-monitor-api) |
 | `extract_link_preview_seo` | OpenGraph, JSON-LD link preview & 0-100 SEO audit | [Link Preview & SEO API](https://rapidapi.com/MateiDeSaintLeger/api/link-preview-opengraph-seo-meta-extractor-api) |
+| `check_disposable_email` | Block 12,729+ disposable domains, DoH MX/SPF/DMARC & Gmail `+tag` abuse | [Disposable Email Validator](https://rapidapi.com/MateiDeSaintLeger/api/disposable-email-mx-deliverability-validator-api) |
 
 ## Install & Run in 1 Command (`uvx` / `pip`)
 
-No clone required — run directly from PyPI (`v0.3.1`):
+No clone required — run directly from PyPI (`v0.4.0`):
 
 ```bash
 # Instant (recommended via uv)
