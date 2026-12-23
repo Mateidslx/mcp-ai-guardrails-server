@@ -1,0 +1,17 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - rapidapiKey
+    properties:
+      rapidapiKey:
+        type: string
+        title: RapidAPI Key
+        description: Your RapidAPI X-RapidAPI-Key (all 9 guardrail tools include a $0/month free Basic tier)
+  commandFunction: |-
+    (config) => ({
+      command: 'mcp-ai-guardrails',
+      args: [],
+      env: { RAPIDAPI_KEY: config.rapidapiKey }
+    })
