@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mcp-ai-guardrails"
-version = "0.3.1"
-description = "Zero-dependency MCP server exposing 9 deterministic AI security, compliance & SEO guardrails via RapidAPI."
+version = "0.4.0"
+description = "Zero-dependency MCP server exposing 10 deterministic AI security, email, compliance & SEO guardrails via RapidAPI."
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.10"
