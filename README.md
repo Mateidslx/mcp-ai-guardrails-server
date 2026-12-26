@@ -6,7 +6,7 @@
 Zero-dependency Python **Model Context Protocol (MCP)** server adding **10 deterministic security, email, compliance, and RAG guardrails** to **Claude Desktop**, **Cursor**, **Windsurf**, and **Antigravity** via RapidAPI (free tiers included on every tool).
 
 - **PyPI Package**: [`mcp-ai-guardrails` v0.4.0](https://pypi.org/project/mcp-ai-guardrails/)
-- **Developer Portal**: https://kai-docs.kai-apis.workers.dev
+- **Developer Portal**: https://studio.mateidslx.dev
 - **TensorBlock MCP Index**: [https://www.tensorblock.co/mcp/servers/github-mateidslx-mcp-ai-guardrails-server-5d64baa4](https://www.tensorblock.co/mcp/servers/github-mateidslx-mcp-ai-guardrails-server-5d64baa4)
 - **Official MCP Registry**: `io.github.Mateidslx/mcp-ai-guardrails-server` ([API record](https://registry.modelcontextprotocol.io/v0/servers?search=mcp-ai-guardrails-server))
 - **Benchmarks & Guide**: [Zero-Chromium OG API (111 ms) + 9 Deterministic MCP Guardrails](https://dev.to/mateidslx/how-i-built-a-zero-chromium-dynamic-og-image-api-111-ms-9-deterministic-mcp-guardrails-for-ai-3o05)
@@ -54,7 +54,7 @@ Add to **Claude Desktop** (`claude_desktop_config.json`), **Cursor** (`~/.cursor
 }
 ```
 
-> **Free tier included** on every endpoint (no credit card needed for Basic `$0/mo` testing). Grab a key from any RapidAPI link above or test payloads with zero key at [kai-docs.kai-apis.workers.dev](https://kai-docs.kai-apis.workers.dev/).
+> **Free tier included** on every endpoint (no credit card needed for Basic `$0/mo` testing). Grab a key from any RapidAPI link above or test payloads with zero key at [kai-docs.kai-apis.workers.dev](https://studio.mateidslx.dev/).
 
 ## Glama MCP Server Listing
 
@@ -69,6 +69,6 @@ Try this server on [Glama](https://glama.ai/mcp/servers/Mateidslx/mcp-ai-guardra
 
 MIT
 
-**Live Zero-Key Edge Sandbox & 20-API Catalog:** https://kai-docs.kai-apis.workers.dev/
+**Live Zero-Key Edge Sandbox & 20-API Catalog:** https://studio.mateidslx.dev/
 
 mcp-name: io.github.Mateidslx/mcp-ai-guardrails-server

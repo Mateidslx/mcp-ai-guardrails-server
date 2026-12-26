@@ -28,6 +28,6 @@ classifiers = [
 mcp-ai-guardrails = "mcp_ai_guardrails.server:main"
 
 [project.urls]
-Homepage = "https://kai-docs.kai-apis.workers.dev"
+Homepage = "https://studio.mateidslx.dev"
 Repository = "https://github.com/Mateidslx/mcp-ai-guardrails-server"
 Issues = "https://github.com/Mateidslx/mcp-ai-guardrails-server/issues"

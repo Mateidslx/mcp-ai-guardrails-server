@@ -105,7 +105,7 @@ class TestMCPGuardrailsServer(unittest.TestCase):
                 self.assertEqual(res["error"], "HTTP 403")
                 self.assertIn("subscribe_free_basic", res)
                 self.assertIn("/pricing", res["subscribe_free_basic"])
-                self.assertEqual(res["zero_key_sandbox"], "https://kai-docs.kai-apis.workers.dev/")
+                self.assertEqual(res["zero_key_sandbox"], "https://studio.mateidslx.dev/")
 
 if __name__ == "__main__":
     unittest.main()

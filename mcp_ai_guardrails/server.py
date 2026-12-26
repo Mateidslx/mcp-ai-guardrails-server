@@ -142,7 +142,7 @@ def call_rapidapi(host: str, path: str, arguments: dict[str, Any], method: str =
             "error": "RAPIDAPI_KEY environment variable is required.",
             "docs": f"https://rapidapi.com/MateiDeSaintLeger/api/{slug}",
             "subscribe_free_basic": f"https://rapidapi.com/MateiDeSaintLeger/api/{slug}/pricing",
-            "zero_key_sandbox": "https://kai-docs.kai-apis.workers.dev/",
+            "zero_key_sandbox": "https://studio.mateidslx.dev/",
         }
     method_upper = method.upper()
     headers = {
@@ -169,7 +169,7 @@ def call_rapidapi(host: str, path: str, arguments: dict[str, Any], method: str =
         }
         if exc.code in (401, 403):
             err_payload["subscribe_free_basic"] = f"https://rapidapi.com/MateiDeSaintLeger/api/{slug}/pricing"
-            err_payload["zero_key_sandbox"] = "https://kai-docs.kai-apis.workers.dev/"
+            err_payload["zero_key_sandbox"] = "https://studio.mateidslx.dev/"
         return err_payload
     except (urllib.error.URLError, TimeoutError, OSError) as exc:
         return {"error": "Upstream network error", "detail": str(exc)[:200]}
