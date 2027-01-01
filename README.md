@@ -10,6 +10,7 @@ Zero-dependency Python **Model Context Protocol (MCP)** server adding **10 deter
 - **TensorBlock MCP Index**: [https://www.tensorblock.co/mcp/servers/github-mateidslx-mcp-ai-guardrails-server-5d64baa4](https://www.tensorblock.co/mcp/servers/github-mateidslx-mcp-ai-guardrails-server-5d64baa4)
 - **Official MCP Registry**: `io.github.Mateidslx/mcp-ai-guardrails-server` ([API record](https://registry.modelcontextprotocol.io/v0/servers?search=mcp-ai-guardrails-server))
 - **Benchmarks & Guide**: [Zero-Chromium OG API (111 ms) + 9 Deterministic MCP Guardrails](https://dev.to/mateidslx/how-i-built-a-zero-chromium-dynamic-og-image-api-111-ms-9-deterministic-mcp-guardrails-for-ai-3o05)
+- **16,387-Prompt Injection Benchmark**: [How We Went from 23.92% to 92.00% Defense Rate (`v4.1` Residual MLP + Llama-4 Scout)](https://dev.to/mateidslx/i-stress-tested-my-multilingual-prompt-injection-detector-against-16000-attacks-heres-what-35d3)
 
 ## Included MCP Tools
 
@@ -54,7 +55,7 @@ Add to **Claude Desktop** (`claude_desktop_config.json`), **Cursor** (`~/.cursor
 }
 ```
 
-> **Free tier included** on every endpoint (no credit card needed for Basic `$0/mo` testing). Grab a key from any RapidAPI link above or test payloads with zero key at [kai-docs.kai-apis.workers.dev](https://studio.mateidslx.dev/).
+> **Free tier included** on every endpoint (no credit card needed for Basic `$0/mo` testing). Grab a key from any RapidAPI link above or test payloads with zero key at [studio.mateidslx.dev](https://studio.mateidslx.dev/).
 
 ## Glama MCP Server Listing
 
